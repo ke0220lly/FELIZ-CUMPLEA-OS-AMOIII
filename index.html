@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feliz Cumpleaños Amor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #1a1a2e;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Emojis flotando */
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 15s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 10px 0;
+    }
+    header h2 {
+      font-size: 1.2rem;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+    header p {
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+
+    /* Botones principales */
+    .menu {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .menu button {
+      background: salmon;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 6px black;
+      transition: transform 0.2s;
+    }
+    .menu button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Contenedores de secciones */
+    .section {
+      display: none;
+      margin: 20px auto;
+      padding: 20px;
+      background: beige;
+      color: black;
+      border-radius: 10px;
+      width: 80%;
+      text-align: center;
+    }
+
+    /* Besitos */
+    .coupon {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    /* Razones */
+    .razones-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 20px;
+    }
+    .razones-column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .razones-column p {
+      margin: 0;
+    }
+    .razones-column button {
+      padding: 8px;
+      background: salmon;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .razones-footer {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    /* Música */
+    .music-text {
+      margin-top: 15px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+    }
+
+    /* Snake Game */
+    #gameContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #gameCanvas {
+      border: 2px solid white;
+      background: #000;
+    }
+    #startScreen {
+      background: beige;
+      color: black;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #startScreen button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      font-size: 1rem;
+      background: salmon;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Telón */
+    #curtain {
+      position: fixed;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, black, #2e004f);
+      transition: top 3s ease-in-out;
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    #credits {
+      display: none;
+      color: white;
+      font-size: 2rem;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      animation: scrollCredits 12s linear forwards;
+    }
+
+    @keyframes scrollCredits {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(-120%); }
+    }
+
+    #curtainButton {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: crimson;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 2100;
+    }
+  </style>
+</head>
+<body>
+  <!-- Emojis flotando -->
+  <div class="emoji" style="left:10%;">💖</div>
+  <div class="emoji" style="left:30%;">😘</div>
+  <div class="emoji" style="left:50%;">😍</div>
+  <div class="emoji" style="left:70%;">💘</div>
+  <div class="emoji" style="left:90%;">💕</div>
+
+  <header>
+    <h1>FELIZ CUMPLEAÑOS AMOR</h1>
+    <h2>10 de septiembre del 2025</h2>
+    <p>Se que estamos a distancia pero quiero enviarte una parte de mi cariño, cuando nos veamos te doy el regalito que te preparé muaaaaa</p>
+    <p>Desde que naciste y por siempre será este ya no un día cualquiera sino el día en que nació el amor de mi vida. Te amo Mai lof</p>
+  </header>
+
+  <div class="menu">
+    <button onclick="showSection('besitos')">Besito telepático</button>
+    <button onclick="showSection('razones')">Razones por las que te amo</button>
+    <button onclick="showSection('musica')">Reproducir música</button>
+  </div>
+
+  <!-- Secciones -->
+  <div id="besitos" class="section">
+    <h2>Besitos en el potito 😘</h2>
+    <div class="coupon">Cupón infinito para besitos en el potito 💌</div>
+  </div>
+
+  <div id="razones" class="section">
+    <h2>Razones por las que te amo</h2>
+    <div class="razones-container">
+      <div class="razones-column">
+        <p>Me hablas...</p>
+        <p>Me escribes...</p>
+        <p>Me dejas imbuirme en ti...</p>
+        <p>Me miras...</p>
+        <p>Eres tú mismo...</p>
+        <p>Me conmueves, cada cosa y cada detalle de ti...</p>
+      </div>
+      <div class="razones-column">
+        <button onclick="this.innerText='Te deseo'">Click</button>
+        <button onclick="this.innerText='Te deseo'">Click</button>
+        <button onclick="this.innerText='Te deseo'">Click</button>
+        <button onclick="this.innerText='Te deseo'">Click</button>
+        <button onclick="this.innerText='Te deseo'">Click</button>
+        <button onclick="this.innerText='Te deseo'">Click</button>
+      </div>
+    </div>
+    <div class="razones-footer">¿CÓMO NO DESEAR LO QUE SE AMA?</div>
+  </div>
+
+  <div id="musica" class="section">
+    <h2>Mi canción para ti</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/7I6TbabflWA?list=RD7I6TbabflWA" frameborder="0" allowfullscreen></iframe>
+    <div class="music-text">I would pick you ten out of nine times</div>
+  </div>
+
+  <!-- Snake Game -->
+  <div id="gameContainer">
+    <div id="startScreen">
+      <p>❤️ Snake Game: mueve la serpiente con las flechas ← ↑ → ↓.<br>
+         Come 23 corazones para ganar.<br>
+         Si chocas contigo mismo, pierdes.</p>
+      <button onclick="startGame()">EMPEZAR</button>
+    </div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+  </div>
+
+  <!-- Telón -->
+  <button id="curtainButton">Gracias totales</button>
+  <div id="curtain">
+    <div id="credits">
+      <p>Amor de mi cucharrron, te preparé un regalito de verdad pero lo tengo aquí,</p>
+      <p>cuando podamos vernos te lo daré junto al millón de besitos que te debo.</p>
+      <p>SABES QUE TE AMO INFINITAMENTE</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Mostrar sección y ocultar otras
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+      const section = document.getElementById(id);
+      section.style.display = 'block';
+
+      // Efectos especiales
+      if (id === 'besitos') {
+        launchConfettiWithKisses();
+      }
+    }
+
+    // Confeti + emojis besos
+    function launchConfettiWithKisses() {
+      confetti({
+        particleCount: 100,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+      for (let i = 0; i < 30; i++) {
+        const emoji = document.createElement("div");
+        emoji.textContent = "😘";
+        emoji.style.position = "fixed";
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.top = Math.random() * window.innerHeight + "px";
+        emoji.style.fontSize = "2rem";
+        emoji.style.animation = "float 5s linear";
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+      }
+    }
+
+    /* Snake Game */
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const box = 20;
+    let snake, direction, food, score, gameLoop;
+
+    function startGame() {
+      document.getElementById("startScreen").style.display = "none";
+      resetGame();
+      gameLoop = setInterval(draw, 100);
+    }
+
+    function resetGame() {
+      snake = [{x: 9 * box, y: 10 * box}];
+      direction = null;
+      food = randomFood();
+      score = 0;
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+      else if (event.key === "ArrowUp" && direction !== "DOWN") direction = "UP";
+      else if (event.key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+      else if (event.key === "ArrowDown" && direction !== "UP") direction = "DOWN";
+    });
+
+    function randomFood() {
+      return {
+        x: Math.floor(Math.random()*19+1) * box,
+        y: Math.floor(Math.random()*19+1) * box
+      };
+    }
+
+    function draw() {
+      ctx.fillStyle = "#111";
+      ctx.fillRect(0,0,400,400);
+
+      for (let i=0;i<snake.length;i++){
+        ctx.fillStyle = (i===0)? "lime":"white";
+        ctx.fillRect(snake[i].x, snake[i].y, box, box);
+      }
+
+      ctx.fillStyle = "red";
+      ctx.font = "20px Arial";
+      ctx.fillText("❤️", food.x, food.y+15);
+
+      let snakeX = snake[0].x;
+      let snakeY = snake[0].y;
+
+      if (direction==="LEFT") snakeX -= box;
+      if (direction==="UP") snakeY -= box;
+      if (direction==="RIGHT") snakeX += box;
+      if (direction==="DOWN") snakeY += box;
+
+      if (snakeX === food.x && snakeY === food.y) {
+        score++;
+        if (score >= 23) {
+          clearInterval(gameLoop);
+          alert("23 corazoncitos para mi cucharrron de melón ❤️");
+          return;
+        }
+        food = randomFood();
+      } else {
+        snake.pop();
+      }
+
+      const newHead = {x:snakeX, y:snakeY};
+
+      if (snakeX<0 || snakeY<0 || snakeX>=400 || snakeY>=400 || collision(newHead,snake)) {
+        clearInterval(gameLoop);
+        alert("Muy cerca Mai lof pero como dices solo pierde el que deja de intentar sjsjjsjs");
+      }
+
+      snake.unshift(newHead);
+    }
+
+    function collision(head,array){
+      for(let i=0;i<array.length;i++){
+        if(head.x===array[i].x && head.y===array[i].y) return true;
+      }
+      return false;
+    }
+
+    /* Telón */
+    document.getElementById("curtainButton").addEventListener("click", () => {
+      const curtain = document.getElementById("curtain");
+      const credits = document.getElementById("credits");
+      curtain.style.top = "0";
+      curtain.addEventListener("transitionend", () => {
+        credits.style.display = "block";
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>
